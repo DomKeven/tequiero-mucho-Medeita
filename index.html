@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Por los momentos felices que he tenido con usted, 365 días...</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <audio id="background-music" loop>
+        <source src="img/theabyss.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div class="universe-container">
+        
+        <button id="start-universe-btn" class="start-btn">
+            Iniciar💌 365 días con Medeita
+        </button>
+
+        <div id="stars1"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+        
+        <div class="ghost" id="ghost1"></div>
+        <div class="ghost" id="ghost2"></div>
+        <div class="ghost" id="ghost3"></div>
+
+        <h1 class="main-title">Mensajitos para Medeita✨</h1>
+        <p class="instruction-text">Toca los círculos TQM💜...</p>
+
+        <div class="note" data-message="Conocerla ha sido, sin exagerar, lo mejor que me ha pasado en esta vida. Usted es la angelita que Dios me envió cuando mis días se sentían más oscuros y sin ganas de vivirlos.[DOM]">
+            <span class="note-icon heart"></span>
+        </div>
+
+        <div class="note" data-message="Recordar cómo empezó todo me hace feliz. Quizá mis sentimientos se fueron por otro camino, y perdón por eso. Pero siempre me tendrá pase lo que pase. [DOM]">
+            <span class="note-icon star-planet"></span> </div>
+
+        <div class="note" data-message="Sé que a veces soy aburrido, pero usted se queda y me da su tiempo. Gracias por esa paciencia, por no irse y por ser muy linda personita. [DOM]">
+            <span class="note-icon gamepad-planet"></span> </div>
+
+        <div class="note" data-message="No lo niego, odio cuando hemos llegado a pasar días sin hablarnos... El tiempo va muy lento y me siento vacío si no sé de usted. Extrañarla es muy triste, pero la adoro. [DOM]">
+            <span class="note-icon ring-planet"></span> </div>
+        
+        <div class="note" data-message="Sus ojitos preciosos son muy bonitos, sí, pero prefiero mis ojos, porque me sirven para ver su carita toda preciosa, sorry.[DOM]">
+            <span class="note-icon sun-planet"></span> </div>
+
+        <div class="note" data-message="Esas pláticas que a veces hemos tenido en la madrugada son mi terapia favorita. No importa lo que digamos, tu voz es el sonido más dulce que he escuchado.[DOM]">
+            <span class="note-icon icy-planet"></span> </div>
+
+        <div class="note" data-message="Perdón por molestarla y por preguntarle siempre lo mismo, pero saber si ya comió y cómo se siente siempre me importará. Cuidarla un poquito, aunque de lejitos, es mi trabajo favorito.[DOM]">
+            <span class="note-icon terra-planet"></span> </div>
+
+        <div class="note" data-message="No sé cómo explicarlo, pero tú me haces sentir tranquilo. A veces solo con verte conectada o con leerte ya se me alegra el día. A veces pienso en cómo sería ese momento, si algún día llegara a conocerte en persona. No sé qué pasaría, pero estoy seguro de que sería uno de los días más bonitos de mi vida. Poder verte de verdad, mirar su carita, abrazarte aunque sea un ratito y decirte en persona todo lo que significas para mí.[DOM]
+
+No sabes cuánto lo imagino… no de forma exagerada, sino con esa calma de quien sabe que algo así valdría completamente la pena. El día que mi esfuerzo, mis estudios den frutos, quiero que sepas que siempre te voy a tener presente. Porque tú fuiste una de las razones que me dieron fuerzas cuando más las necesitaba.
+Cada cosa buena que logre, la recordaré con una sonrisa, sabiendo que tú fuiste parte de ese impulso, de esa motivación que me hacía seguir adelante.[DOM]">
+            <span class="note-icon comet-icon"></span> </div>
+        
+        <div class="note" data-message="Usted me trajo paz, me quitó malas emociones y pensamientos de no vivir. Mi corazón seguirá siendo suyo, ok, pero me prometpi no volver a incomodar con eso de nuevo, no la quiero perder Medeita, pero si llegase a suceder solo quiero que sea directa, tengame esa confianza. Si tú estás bien, yo estoy bien. Si tú estás mal, me cuesta sonreír. Así de simple, así de real. No sé cómo explicarlo, pero lo que siento por ti no se borrará jamás...[DOM]">
+            <span class="note-icon asteroid-planet"></span> </div>
+
+        <div class="note final-note" data-message="Hoy se cumple un año desde que te conocí, y no puedo evitar pensar en todo lo que hemos vivido desde entonces. Puede que haya pasado el tiempo volando, pero cada momento contigo ha valido la pena. No importa que todo empezara dentro de un juego, lo que siento por usted va mucho más allá de eso. A veces me sorprendo pensando en ti sin querer, y se me escapa una sonrisa. Tenga por seguro que yo siempre voy a estar aquí para ti, sin importar nada. Si te pasa algo, si estás triste o cansada, si solo quieres hablar o quedarte en silencio, yo siempre voy a estar, porque te quiero de verdad.[DOM]">
+            <span class="note-icon final-message-planet"></span> </div>
+        <button id="final-reveal-btn" class="final-reveal-btn hidden">
+            Con mucho cariño😊✨
+        </button>
+
+        <div id="message-display" class="message-display hidden">
+            <div class="achievement-header">
+                <span class="achievement-icon">🏆</span>
+                <h2>Gracias por existir💜🖤</h2>
+            </div>
+            <div class="achievement-body">
+                <p class="achievement-title">365 con la personita más increíble y hermosa</p>
+                <hr class="separator">
+                <p id="message-text" class="achievement-text"></p>
+            </div>
+            <button id="close-message">Cerrar</button>
+        </div>
+
+        <div class="photo-gallery-container" id="photoGalleryContainer">
+            <h3 class="gallery-title">Te quiero mucho Medeita🌌</h3>
+            <div class="photo-gallery">
+                <div class="gallery-track" id="galleryTrack">
+                    <img src="img/foto1.jpg" alt="Foto 1" class="gallery-photo">
+                    <img src="img/foto2.jpg" alt="Foto 2" class="gallery-photo">
+                    <img src="img/foto3.jpg" alt="Foto 3" class="gallery-photo">
+                    <img src="img/foto4.jpg" alt="Foto 4" class="gallery-photo">
+                    <img src="img/foto5.jpg" alt="Foto 5" class="gallery-photo">
+                    <img src="img/foto6.jpg" alt="Foto 6" class="gallery-photo">
+                    <img src="img/foto7.jpg" alt="Foto 7" class="gallery-photo">
+                    <img src="img/foto8.jpg" alt="Foto 8" class="gallery-photo">
+                    <img src="img/foto9.jpg" alt="Foto 9" class="gallery-photo">
+                    <img src="img/foto10.jpg" alt="Foto 10" class="gallery-photo">
+                    <img src="img/foto11.jpg" alt="Foto 11" class="gallery-photo">
+
+                </div>
+                <button class="gallery-btn prev-btn" id="prevBtn">❮</button>
+                <button class="gallery-btn next-btn" id="nextBtn">❯</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

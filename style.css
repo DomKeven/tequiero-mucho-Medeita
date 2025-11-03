@@ -1,0 +1,980 @@
+/* --- IMPORTACIÓN DE FUENTES --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Parisienne:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+
+/* --- VARIABLES GLOBALES DE COLOR --- */
+:root {
+    /* Colores Base */
+    --star-light: #e0e0f0;
+    --text-light: #f0f0f0;
+    --text-accent: #ffccff;
+    --message-bg: rgba(20, 20, 60, 0.95);
+    --border-glow: #8d4bff;
+    
+    /* Paleta de colores extendida para los 10 planetas */
+    --note-color-1: #ff7e5f; /* Coral/Rojo */
+    --note-color-2: #feb47b; /* Durazno/Naranja */
+    --note-color-3: #ffc2e2; /* Rosa/Venus */
+    --note-color-4: #a0c4ff; /* Azul/Neptuno */
+    --note-color-5: #ffcc99; /* Fuego/Sol */
+    --note-color-6: #cccccc; /* Gris/Hielo */
+    --note-color-7: #66cc66; /* Verde/Tierra */
+    --note-color-8: #ff6666; /* Rojo/Nebulosa */
+    --note-color-9: #9999ff; /* Violeta Oscuro */
+    --note-color-10: #ffff66; /* Mensaje Final */
+}
+
+/* --- ESTILO DE CUERPO Y FONDO DE GALAXIA --- */
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-light);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Fondo con imagen de galaxia real */
+    background-image: url('img/galaxya.jpg'); 
+    background-size: cover; 
+    background-position: center center;
+    background-attachment: fixed;
+    background-color: #0a0a2a; 
+}
+
+/* Capa de oscuridad para resaltar contenido */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 0, 30, 0.6); 
+    z-index: -1; 
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.universe-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* --- ESTILO DE LOS FANTASMAS (Añadido) --- */
+.ghost {
+    position: absolute;
+    width: 60px; 
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50% 50% 10% 10%;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.7), 0 0 30px rgba(255, 255, 255, 0.5); 
+    z-index: 20; 
+    opacity: 0; 
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Ojos del fantasma */
+.ghost::before, .ghost::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #333;
+    border-radius: 50%;
+    top: 30px;
+    left: 15px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+.ghost::after {
+    left: auto;
+    right: 15px; 
+}
+
+/* Animación de los fantasmas */
+@keyframes ghostFloat {
+    0% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-10px) translateX(5px); }
+    100% { transform: translateY(0px) translateX(0px); }
+}
+
+@keyframes ghostPass {
+    0% { left: -10%; top: 20%; opacity: 0; transform: scale(0.8); }
+    10% { opacity: 0.8; transform: scale(1); }
+    90% { opacity: 0.8; transform: scale(1); }
+    100% { left: 110%; top: 80%; opacity: 0; transform: scale(0.8); }
+}
+
+/* Aplicar animaciones con variaciones para cada fantasma */
+#ghost1 {
+    animation: ghostPass 20s ease-in-out infinite, ghostFloat 3s ease-in-out infinite alternate;
+    animation-delay: 2s; 
+    top: 10%; 
+    left: -5%;
+}
+
+#ghost2 {
+    animation: ghostPass 25s ease-in-out infinite reverse, ghostFloat 4s ease-in-out infinite alternate-reverse;
+    animation-delay: 8s;
+    top: 70%;
+    left: -5%; 
+    transform: scale(0.9);
+}
+
+#ghost3 {
+    animation: ghostPass 18s linear infinite, ghostFloat 3.5s ease-in-out infinite alternate;
+    animation-delay: 15s;
+    top: 40%;
+    left: -5%;
+    transform: scale(1.1);
+}
+
+/* --- ESTRELLAS ANIMADAS (PARALAJE) --- */
+@keyframes move-stars-1 { 0% { background-position: 0 0; } 100% { background-position: 0 1000px; } }
+@keyframes move-stars-2 { 0% { background-position: 0 0; } 100% { background-position: 0 1500px; } }
+@keyframes move-stars-3 { 0% { background-position: 0 0; } 100% { background-position: 0 2000px; } }
+
+#stars1, #stars2, #stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+/* Capa 1: Lenta */
+#stars1 { background-image: radial-gradient(1px 1px at 20px 30px, var(--star-light), transparent), radial-gradient(1px 1px at 40px 70px, var(--star-light), transparent), radial-gradient(1px 1px at 90px 40px, var(--star-light), transparent); background-size: 100px 100px; animation: move-stars-1 120s linear infinite; opacity: 0.6; }
+/* Capa 2: Media */
+#stars2 { background-image: radial-gradient(1.5px 1.5px at 50px 100px, white, transparent), radial-gradient(1.5px 1.5px at 150px 180px, white, transparent); background-size: 200px 200px; animation: move-stars-2 90s linear infinite; opacity: 0.8; }
+/* Capa 3: Rápida */
+#stars3 { background-image: radial-gradient(2.5px 2.5px at 100px 150px, white, transparent), radial-gradient(2.5px 2.5px at 250px 80px, white, transparent); background-size: 300px 300px; animation: move-stars-3 60s linear infinite; opacity: 0.9; }
+
+
+/* --- TÍTULOS Y TEXTO (POSICIÓN FIJA ARRIBA) --- */
+.main-title {
+    font-family: 'Parisienne', cursive;
+    font-size: 4em;
+    color: var(--text-accent);
+    position: absolute; 
+    top: 1%; 
+    left: 50%;
+    transform: translateX(-50%); 
+    margin-bottom: 0; 
+    z-index: 10; 
+    text-shadow: 0 0 15px var(--text-accent), 0 0 25px rgba(255, 204, 255, 0.7);
+    animation: glowTitle 3s ease-in-out infinite alternate;
+}
+@keyframes glowTitle {
+    from { text-shadow: 0 0 15px var(--text-accent), 0 0 25px rgba(255, 204, 255, 0.7); }
+    to { text-shadow: 0 0 20px var(--text-accent), 0 0 35px rgba(255, 204, 255, 1); }
+}
+
+.instruction-text {
+    font-size: 1.5em; /* Aumentado para mejor lectura */
+    position: absolute;
+    top: 2%; /* Ajustado */
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 0; 
+    opacity: 0.9;
+    z-index: 10; 
+    /* Tema de Halloween */
+    font-family: 'Creepster', cursive; 
+    color: #ff9900; 
+    text-shadow: 0 0 10px rgba(255, 153, 0, 1);
+}
+
+
+/* --- ESTILO BASE DE LAS NOTAS/PLANETAS --- */
+.note {
+    position: absolute; 
+    width: 70px;
+    height: 70px; 
+    background: radial-gradient(circle at 30% 30%, 
+                                 rgba(255, 255, 255, 0.5),
+                                 rgba(255, 255, 255, 0) 40%),
+                radial-gradient(circle, var(--note-color-1) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--border-glow), 0 0 25px rgba(141, 75, 255, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 15;
+    animation: floatNote 10s ease-in-out infinite alternate,
+                fadeIn 2s ease-out forwards;
+    opacity: 0;
+}
+
+/* --- POSICIONES FIJAS PARA CADA PLANETA (CORREGIDAS) --- */
+/* CONTEO: El primer planeta es el 10º hijo: nth-child(10) */
+
+/* 1. Corazón (nth-child(10)) */
+.note:nth-child(10) { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%), radial-gradient(circle, var(--note-color-1) 0%, rgba(255,255,255,0) 70%); 
+    animation-delay: 0s; 
+    top: 30%; 
+    left: 10%; 
+}
+
+/* 2. Star-planet (nth-child(11)) */
+.note:nth-child(11) { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%), radial-gradient(circle, var(--note-color-2) 0%, rgba(255,255,255,0) 70%); 
+    animation-delay: 0.4s; 
+    top: 60%; 
+    right: 5%; 
+}
+
+/* 3. Gamepad-planet (nth-child(12)) */
+.note:nth-child(12) { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%), radial-gradient(circle, var(--note-color-3) 0%, rgba(255,255,255,0) 70%); 
+    animation-delay: 0.8s; 
+    top: 80%; 
+    left: 20%; 
+}
+
+/* 4. Ring-planet (nth-child(13)) */
+.note:nth-child(13) { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%), radial-gradient(circle, var(--note-color-4) 0%, rgba(255,255,255,0) 70%); 
+    animation-delay: 1.2s; 
+    top: 40%; 
+    right: 20%; 
+}
+
+/* 5. Sun-planet (nth-child(14)) */
+.note:nth-child(14) { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%), radial-gradient(circle, var(--note-color-5) 0%, rgba(255,255,255,0) 70%); 
+    animation-delay: 1.6s; 
+    top: 45%; 
+    left: 55%; 
+}
+
+/* 6. Icy-planet (nth-child(15)) */
+.note:nth-child(15) { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%), radial-gradient(circle, var(--note-color-6) 0%, rgba(255,255,255,0) 70%); 
+    animation-delay: 2s; 
+    top: 75%; 
+    left: 45%; 
+}
+
+/* 7. Terra-planet (nth-child(16)) */
+.note:nth-child(16) { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%), radial-gradient(circle, var(--note-color-7) 0%, rgba(255,255,255,0) 70%); 
+    animation-delay: 2.4s; 
+    top: 50%; 
+    left: 70%; 
+}
+
+/* 8. Comet-icon (nth-child(17)) */
+.note:nth-child(17) { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%), radial-gradient(circle, var(--note-color-8) 0%, rgba(255,255,255,0) 70%); 
+    animation-delay: 2.8s; 
+    top: 20%; 
+    right: 15%; 
+}
+
+/* 9. Asteroide-planet (nth-child(18)) */
+.note:nth-child(18) { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%), radial-gradient(circle, var(--note-color-9) 0%, rgba(255,255,255,0) 70%); 
+    animation-delay: 3.2s; 
+    top: 85%; 
+    right: 35%; 
+}
+
+/* 10. Final-message-planet (nth-child(19)) */
+.note:nth-child(19) { 
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%), radial-gradient(circle, var(--note-color-10) 0%, rgba(255,255,255,0) 70%); 
+    animation-delay: 3.6s; 
+    top: 60%; /* Ajuste: Bajado para no chocar con el texto */
+    left: 25%;
+}
+/* --- FIN DE POSICIONES FIJAS CORREGIDAS --- */
+
+
+.note:hover {
+    transform: scale(1.2) rotate(2deg); /* Efecto de hover mejorado */
+    box-shadow: 0 0 30px var(--border-glow), 0 0 50px rgba(141, 75, 255, 1); 
+}
+
+/* Estilo general de los iconos dentro de las notas */
+.note-icon {
+    font-size: 2em; 
+    color: var(--text-light);
+    text-shadow: 0 0 5px var(--text-light);
+    z-index: 6; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%; 
+    height: 100%;
+    border-radius: 50%; 
+    overflow: hidden; 
+    position: relative;
+    box-sizing: border-box; 
+}
+
+
+/* --- DISEÑOS DE PLANETAS MEJORADOS Y NUEVOS (Mantenido) --- */
+
+/* 1. Planeta con Anillos (.ring-planet) */
+.note-icon.ring-planet {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+    box-shadow: inset 5px 5px 10px rgba(0,0,0,0.5); 
+    animation: subtleGlow 4s infinite alternate, 
+                spinPlanet 60s linear infinite; 
+}
+.note-icon.ring-planet::before {
+    content: '';
+    position: absolute;
+    width: 50px; 
+    height: 10px; 
+    border: 3px solid rgba(255, 255, 255, 0.7); 
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateZ(-30deg) rotateX(70deg); 
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: floatNote 10s ease-in-out infinite alternate;
+}
+
+/* 2. Planeta de Fuego/Sol (.sun-planet) */
+.note-icon.sun-planet {
+    background: radial-gradient(circle, #ffcc00 0%, #ff6600 50%, #cc0000 100%);
+    animation: pulseSun 3s infinite alternate; 
+}
+
+/* 3. Planeta Helado/Icy Moon (.icy-planet) */
+.note-icon.icy-planet {
+    background: radial-gradient(circle at 15px 15px, #ffffff, #e0e0e0 40%, #cccccc); 
+    box-shadow: 0 0 10px #ffffff, inset 0 0 10px #99ccff; 
+    border: 1px solid #99ccff;
+    animation: subtleGlow 5s infinite alternate; 
+}
+.note-icon.icy-planet::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.3),
+        rgba(255,255,255,0.3) 2px,
+        transparent 2px,
+        transparent 4px
+    ); 
+    border-radius: 50%;
+    animation: spinPlanet 30s linear infinite reverse; 
+}
+
+/* 4. Planeta Tierra/Vida (.terra-planet) */
+.note-icon.terra-planet {
+    background: radial-gradient(circle at 70% 30%, #4CAF50 10%, #2196F3 40%, #0d47a1 100%); 
+    background-size: 200% 100%; 
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.7);
+    animation: spinPlanet 20s linear infinite; 
+}
+
+/* 5. Icono de Corazón con CSS (.heart) */
+.note-icon.heart {
+    position: relative;
+    width: 25px; 
+    height: 23px; 
+    transform: rotate(45deg);
+    border-radius: 0; 
+    background: transparent;
+    box-shadow: none;
+}
+.note-icon.heart::before,
+.note-icon.heart::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-color: #ff6b81;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff6b81;
+}
+.note-icon.heart::before { top: -12.5px; left: 0; }
+.note-icon.heart::after { top: 0; left: -12.5px; }
+
+/* 6. Planeta Estrella (.star-planet) */
+.note-icon.star-planet {
+    background: radial-gradient(circle at 50% 50%, #ffffff 0%, #ffd700 30%, #ff8c00 70%, #ff4500 100%);
+    box-shadow: 0 0 15px #ffd700, 0 0 30px #ff8c00;
+    animation: pulseSun 4s infinite alternate; 
+}
+.note-icon.star-planet::before { 
+    content: '';
+    position: absolute;
+    width: 10px; height: 10px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white;
+    top: 10px; left: 15px;
+    animation: subtleGlow 3s infinite alternate;
+}
+.note-icon.star-planet::after {
+    content: '';
+    position: absolute;
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 5px white;
+    bottom: 12px; right: 18px;
+    animation: subtleGlow 4s infinite alternate reverse;
+}
+
+/* 7. Planeta Gamepad (.gamepad-planet) */
+.note-icon.gamepad-planet {
+    background: radial-gradient(circle at 30% 70%, #7b68ee, #483d8b 70%, #2e0854);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8), 0 0 15px #7b68ee;
+    animation: spinPlanet 40s linear infinite;
+}
+.note-icon.gamepad-planet::before { 
+    content: '';
+    position: absolute;
+    width: 12px; height: 12px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ff0000;
+    top: 15px; left: 15px;
+}
+.note-icon.gamepad-planet::after { 
+    content: '';
+    position: absolute;
+    width: 10px; height: 10px;
+    background-color: #00ff00;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #00ff00;
+    bottom: 15px; right: 15px;
+}
+
+/* 8. Planeta Cometa (.comet-icon) */
+.note-icon.comet-icon {
+    background: radial-gradient(circle at 80% 20%, #ff8c00, #ff4500 50%, #8b0000 100%);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.7), 0 0 15px #ff4500;
+    overflow: visible; 
+}
+.note-icon.comet-icon::before { 
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 10px;
+    background: linear-gradient(to right, rgba(255,255,255,0.7), rgba(255,255,255,0));
+    clip-path: polygon(0 50%, 100% 0, 100% 100%); 
+    top: 50%;
+    left: 80%; 
+    transform: translateY(-50%) rotate(20deg);
+    animation: fadeCometTail 5s infinite alternate;
+}
+@keyframes fadeCometTail {
+    0% { opacity: 0.5; transform: translateY(-50%) rotate(20deg) scaleX(0.8); }
+    100% { opacity: 1; transform: translateY(-50%) rotate(20deg) scaleX(1); }
+}
+
+/* 9. Planeta Asteroide (.asteroid-planet) */
+.note-icon.asteroid-planet {
+    background: radial-gradient(circle at 30% 70%, #a9a9a9, #808080 70%, #696969);
+    box-shadow: inset -5px -5px 10px rgba(255, 255, 255, 0.4), 0 0 15px #a9a9a9;
+    animation: subtleGlow 7s infinite alternate;
+}
+.note-icon.asteroid-planet::before { 
+    content: '';
+    position: absolute;
+    width: 15px; height: 15px;
+    background: #808080;
+    border-radius: 50%;
+    top: 5px; left: 5px;
+    box-shadow: inset 2px 2px 3px rgba(0,0,0,0.5);
+}
+.note-icon.asteroid-planet::after { 
+    content: '';
+    position: absolute;
+    width: 10px; height: 10px;
+    background: #696969;
+    border-radius: 50%;
+    bottom: 8px; right: 10px;
+    box-shadow: inset 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* 10. Planeta Mensaje Final (.final-message-planet) */
+.note-icon.final-message-planet {
+    background: radial-gradient(circle at 70% 30%, var(--note-color-10) 0%, #ffd700 50%, #ff8c00 100%);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 0 20px #ffd700;
+    animation: pulseSun 4s infinite alternate; 
+    border: 2px solid gold; 
+}
+.note-icon.final-message-planet::before {
+    content: '💌'; 
+    font-size: 1.5em; 
+    line-height: 1;
+    color: var(--text-light);
+    text-shadow: 0 0 5px var(--text-light);
+}
+
+/* --- ANIMACIONES GENERALES --- */
+
+@keyframes floatNote {
+    0% { transform: translateY(0) translateX(0) scale(1); }
+    25% { transform: translateY(-12px) translateX(12px) scale(1.02); }
+    50% { transform: translateY(0) translateX(-12px) scale(1); }
+    75% { transform: translateY(12px) translateX(6px) scale(1.03); }
+    100% { transform: translateY(0) translateX(0) scale(1); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes spinPlanet {
+    from { background-position: 0 0; }
+    to { background-position: 100% 0; }
+}
+@keyframes pulseSun {
+    0% { box-shadow: 0 0 15px 5px #ffcc00, 0 0 30px 10px #ff6600; }
+    100% { box-shadow: 0 0 20px 8px #ffd700, 0 0 40px 15px #ff4500; }
+}
+@keyframes subtleGlow {
+    0% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+    100% { box-shadow: 0 0 15px rgba(255, 255, 255, 0.8); }
+}
+
+
+/* --- ESTILO DE LOGRO DESBLOQUEADO (Gamer Touch) --- */
+.message-display {
+    position: fixed; /* Asegura que esté centrado */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    border: 3px solid gold; 
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.7), 0 0 50px rgba(255, 215, 0, 0.4);
+    background: var(--message-bg);
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 500px;
+    text-align: center;
+    z-index: 100; 
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease-out, visibility 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.message-display.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    animation: flashLogro 0.5s ease-out;
+}
+@keyframes flashLogro {
+    0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+    80% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.achievement-header {
+    background: linear-gradient(to right, #4b0082, #800080);
+    padding: 10px;
+    border-radius: 10px 10px 0 0;
+    margin: -30px -30px 20px -30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: 'Orbitron', sans-serif;
+    color: white;
+    text-shadow: 0 0 5px #ffccff;
+}
+
+/* --- ESTILO PARA EL BOTÓN FINAL (#final-reveal-btn) --- */
+.final-reveal-btn {
+    position: fixed; 
+    bottom: 120px; /* Posicionado por encima de donde aparecerá el carrusel */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 70; /* Visible y clickeable en el centro */
+    
+    /* Estilos Visuales */
+    background-color: #ff9900; 
+    color: #000;
+    border: 3px solid #fff;
+    border-radius: 15px;
+    padding: 15px 30px;
+    font-size: 1.5em;
+    font-family: 'Creepster', cursive; /* Usa tu fuente especial */
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 153, 0, 1);
+    transition: all 0.5s;
+}
+
+.final-reveal-btn:hover {
+    transform: translateX(-50%) scale(1.05);
+    background-color: var(--border-glow); /* Color morado de acento */
+    color: #fff;
+}
+
+/* --- CLASES DE VISIBILIDAD GLOBALES --- */
+.hidden {
+    opacity: 0 !important;
+    /* ¡ESTO ES CLAVE! Deshabilita la interacción del ratón */
+    pointer-events: none !important; 
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.visible {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    visibility: visible;
+}
+
+/* --- 1. ESTILOS PARA LA GALERÍA DE FOTOS (SECCIÓN DESLIZABLE) --- */
+
+.photo-gallery-container {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    /* Lo mueve completamente fuera de la pantalla (oculto al inicio) */
+    transform: translateX(-50%) translateY(100%); 
+    width: 90%; 
+    max-width: 700px; 
+    padding: 15px 20px 30px 20px;
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 3px solid var(--border-glow);
+    border-radius: 15px 15px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5), 0 -5px 20px var(--border-glow);
+    z-index: 50; /* Por debajo de las notas y el botón final */
+    transition: transform 0.6s ease-out; /* Controla la velocidad del deslizamiento */
+}
+
+.photo-gallery-container.visible {
+    /* Muestra la galería al hacer clic en el botón final */
+    transform: translateX(-50%) translateY(0);
+}
+
+.gallery-title {
+    /* Estilo del Título */
+    font-family: 'Creepster', cursive;
+    color: #ff9900; 
+    font-size: 1.8em;
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255, 153, 0, 1);
+}
+
+/* --- 2. ESTILOS BASE DEL CARRUSEL --- */
+.photo-gallery {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 10px;
+    /* Añadimos un fondo oscuro para el espacio sobrante de la imagen */
+    background-color: rgba(0, 0, 0, 0.7); 
+}
+
+.gallery-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.gallery-photo {
+    min-width: 100%;
+    height: 100%;
+    
+    /* CORRECCIÓN CLAVE: 'contain' asegura que la imagen se vea COMPLETA sin recorte */
+    object-fit: contain; 
+    
+    border-radius: 10px;
+    opacity: 0.9; 
+    transition: opacity 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gallery-photo:hover {
+    opacity: 1;
+}
+
+/* --- 3. ESTILOS DE BOTONES DE NAVEGACIÓN --- */
+.gallery-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(141, 75, 255, 0.7); 
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1.5em;
+    z-index: 110; 
+    border-radius: 50%; 
+    transition: background 0.3s;
+    box-shadow: 0 0 10px rgba(141, 75, 255, 0.5);
+}
+
+.gallery-btn:hover {
+    background: var(--border-glow);
+}
+
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+
+/* --- ESTILO DEL BOTÓN DE CIERRE DE GALERÍA (AGREGADO PREVIAMENTE) --- */
+.gallery-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    background: #ff4500; 
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 8px;
+    z-index: 120; 
+    transition: background 0.3s, transform 0.3s;
+    box-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+}
+
+.gallery-close-btn:hover {
+    background: #cc3700;
+    transform: translateY(-1px);
+}
+
+
+/* --- 4. AJUSTE RESPONSIVE (MÓVILES) --- */
+@media (max-width: 768px) {
+    .photo-gallery-container {
+        width: 100%;
+        max-width: none;
+        padding: 10px 10px 20px 10px;
+        border-radius: 10px 10px 0 0;
+    }
+    .photo-gallery { 
+        height: 200px;
+    }
+    .gallery-btn { 
+        padding: 8px 10px; 
+        font-size: 1.2em; 
+    }
+    .gallery-title { 
+        font-size: 1.5em; 
+        margin-bottom: 10px; 
+    }
+    .gallery-close-btn {
+        top: 5px;
+        right: 5px;
+        padding: 6px 10px;
+        font-size: 0.8em;
+    }
+
+    .main-title { font-size: 2.5em; top: 3%; }
+    .instruction-text { font-size: 1.2em; top: 18%; }
+    .start-btn { font-size: 1em; padding: 12px 25px; }
+    
+    .note { 
+        width: 50px; 
+        height: 50px; 
+    }
+    
+    .ghost {
+        width: 40px; 
+        height: 60px;
+    }
+    .ghost::before, .ghost::after {
+        width: 8px;
+        height: 8px;
+        top: 20px;
+        left: 10px;
+    }
+    .ghost::after { right: 10px; }
+
+    /* Ajustes de posición fija para móviles (CORREGIDOS LOS nth-child) */
+    .note:nth-child(10) { top: 30%; left: 5%; }
+    .note:nth-child(11) { top: 25%; left: 40%; }
+    .note:nth-child(12) { top: 30%; right: 5%; }
+    .note:nth-child(13) { top: 45%; left: 10%; }
+    .note:nth-child(14) { top: 50%; right: 50%; }
+    .note:nth-child(15) { top: 65%; left: 20%; }
+    .note:nth-child(16) { top: 70%; right: 10%; }
+    .note:nth-child(17) { top: 55%; left: 45%; }
+    .note:nth-child(18) { top: 40%; left: 70%; }
+    .note:nth-child(19) { top: 25%; right: 10%; }
+    
+    .note-icon { font-size: 1.8em; }
+    
+    /* Ajustar planetas para móviles */
+    .note-icon.ring-planet { width: 25px; height: 25px; }
+    .note-icon.ring-planet::before { width: 40px; height: 9px; border-width: 2px; }
+    .note-icon.sun-planet { width: 28px; height: 28px; }
+    .note-icon.icy-planet { width: 24px; height: 24px; }
+    .note-icon.terra-planet { width: 25px; height: 25px; }
+    .note-icon.star-planet { width: 24px; height: 24px; }
+    .note-icon.gamepad-planet { width: 28px; height: 28px; }
+    .note-icon.comet-icon { width: 25px; height: 25px; }
+    .note-icon.comet-icon::before { width: 30px; height: 8px; left: 70%; }
+    .note-icon.asteroid-planet { width: 28px; height: 28px; }
+    .note-icon.final-message-planet { width: 28px; height: 28px; }
+    .note-icon.final-message-planet::before { font-size: 1.2em; }
+
+    .note-icon.heart { width: 20px; height: 18px; }
+    .note-icon.heart::before, .note-icon.heart::after { width: 20px; height: 20px; }
+    .note-icon.heart::before { top: -10px; }
+    .note-icon.heart::after { left: -10px; }
+    
+    .message-display { max-width: 90%; padding: 20px; }
+    .achievement-header { margin: -20px -20px 15px -20px; }
+    .achievement-header h2 { font-size: 1.2em; }
+    .achievement-title { font-size: 1em; }
+    .achievement-text { font-size: 1em; }
+    .message-display button { padding: 10px 20px; font-size: 1em; }
+}
+
+
+.achievement-header h2 { margin: 0; font-size: 1.5em; }
+.achievement-icon { font-size: 2em; display: block; margin-bottom: 5px; color: gold; text-shadow: 0 0 10px gold; }
+.achievement-title { font-size: 1.1em; color: #ffccff; font-weight: bold; margin-bottom: 10px; }
+.separator { border: 0; height: 1px; background-image: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)); margin: 15px 0; }
+/* Si tienes definido .achievement-body, modifícalo: */
+.achievement-body {
+    /* 1. Altura máxima para el contenido del mensaje */
+    max-height: 220px; 
+    
+    /* 2. Muestra la barra vertical si el contenido se desborda */
+    overflow-y: auto; 
+    
+    /* 3. Asegura que el contenido tenga un buen margen interno */
+    padding: 10px 20px 10px 20px; 
+    
+    /* Opcional: Desplazamiento suave */
+    scroll-behavior: smooth;
+    
+    /* 4. Quita cualquier margen inferior que pueda interferir con el scroll */
+    margin-bottom: 0; 
+}
+.achievement-text { font-size: 1.2em; line-height: 1.6; margin-bottom: 0px; color: var(--text-light); }
+
+.message-display button {
+    background: var(--border-glow);
+    color: var(--text-light);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 0 10px rgba(141, 75, 255, 0.5);
+}
+.message-display button:hover {
+    background: #a06bff;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(141, 75, 255, 0.8);
+}
+
+/* --- ESTILO DEL BOTÓN DE INICIO DE AUDIO --- */
+.start-btn {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 200; 
+    background: linear-gradient(45deg, #a0c4ff, #ffc2e2); 
+    color: #1a1a2e;
+    border: 3px solid #fff;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.5);
+    transition: opacity 0.5s ease, transform 0.3s ease;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.start-btn:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.start-btn.hidden {
+    opacity: 0;
+    pointer-events: none; 
+}
+
+
+
+/* --- AJUSTES RESPONSIVE (MÓVILES) --- */
+@media (max-width: 768px) {
+    .main-title { font-size: 2.5em; top: 3%; }
+    .instruction-text { font-size: 1.2em; top: 18%; }
+    .start-btn { font-size: 1em; padding: 12px 25px; }
+    
+    .note { 
+        width: 50px; 
+        height: 50px; 
+    }
+    
+    .ghost {
+        width: 40px; 
+        height: 60px;
+    }
+    .ghost::before, .ghost::after {
+        width: 8px;
+        height: 8px;
+        top: 20px;
+        left: 10px;
+    }
+    .ghost::after { right: 10px; }
+
+    /* Ajustes de posición fija para móviles (CORREGIDOS LOS nth-child) */
+    .note:nth-child(10) { top: 30%; left: 5%; }
+    .note:nth-child(11) { top: 25%; left: 40%; }
+    .note:nth-child(12) { top: 30%; right: 5%; }
+    .note:nth-child(13) { top: 45%; left: 10%; }
+    .note:nth-child(14) { top: 50%; right: 50%; }
+    .note:nth-child(15) { top: 65%; left: 20%; }
+    .note:nth-child(16) { top: 70%; right: 10%; }
+    .note:nth-child(17) { top: 55%; left: 45%; }
+    .note:nth-child(18) { top: 40%; left: 70%; }
+    .note:nth-child(19) { top: 25%; right: 10%; }
+    
+    .note-icon { font-size: 1.8em; }
+    
+    /* Ajustar planetas para móviles */
+    .note-icon.ring-planet { width: 25px; height: 25px; }
+    .note-icon.ring-planet::before { width: 40px; height: 9px; border-width: 2px; }
+    .note-icon.sun-planet { width: 28px; height: 28px; }
+    .note-icon.icy-planet { width: 24px; height: 24px; }
+    .note-icon.terra-planet { width: 25px; height: 25px; }
+    .note-icon.star-planet { width: 24px; height: 24px; }
+    .note-icon.gamepad-planet { width: 28px; height: 28px; }
+    .note-icon.comet-icon { width: 25px; height: 25px; }
+    .note-icon.comet-icon::before { width: 30px; height: 8px; left: 70%; }
+    .note-icon.asteroid-planet { width: 28px; height: 28px; }
+    .note-icon.final-message-planet { width: 28px; height: 28px; }
+    .note-icon.final-message-planet::before { font-size: 1.2em; }
+
+    .note-icon.heart { width: 20px; height: 18px; }
+    .note-icon.heart::before, .note-icon.heart::after { width: 20px; height: 20px; }
+    .note-icon.heart::before { top: -10px; }
+    .note-icon.heart::after { left: -10px; }
+    
+    .message-display { max-width: 90%; padding: 20px; }
+    .achievement-header { margin: -20px -20px 15px -20px; }
+    .achievement-header h2 { font-size: 1.2em; }
+    .achievement-title { font-size: 1em; }
+    .achievement-text { font-size: 1em; }
+    .message-display button { padding: 10px 20px; font-size: 1em; }
+}
